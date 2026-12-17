@@ -1,0 +1,16 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "CFPB Consumer Complaints Output",
+  "properties": {
+    "complaints": {
+      "type": "string",
+      "title": "CFPB Complaints Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runMetrics": {
+      "type": "string",
+      "title": "Run Metrics Summary",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_METRICS"
+    }
+  }
+}

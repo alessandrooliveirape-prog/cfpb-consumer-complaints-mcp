@@ -1,0 +1,95 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "complaintId": {
+        "type": "string"
+      },
+      "dateReceived": {
+        "type": "string"
+      },
+      "company": {
+        "type": "string"
+      },
+      "product": {
+        "type": "string"
+      },
+      "issue": {
+        "type": "string"
+      },
+      "companyResponse": {
+        "type": "string"
+      },
+      "timelyResponse": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      },
+      "complaintUrl": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "CFPB Complaints Overview",
+      "transformation": {
+        "fields": [
+          "complaintId",
+          "dateReceived",
+          "company",
+          "product",
+          "issue",
+          "companyResponse",
+          "timelyResponse",
+          "state",
+          "complaintUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "complaintId": {
+            "label": "Complaint ID",
+            "format": "text"
+          },
+          "dateReceived": {
+            "label": "Date Received",
+            "format": "text"
+          },
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "product": {
+            "label": "Product",
+            "format": "text"
+          },
+          "issue": {
+            "label": "Issue",
+            "format": "text"
+          },
+          "companyResponse": {
+            "label": "Company Response",
+            "format": "text"
+          },
+          "timelyResponse": {
+            "label": "Timely?",
+            "format": "text"
+          },
+          "state": {
+            "label": "State",
+            "format": "text"
+          },
+          "complaintUrl": {
+            "label": "CFPB Detail Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

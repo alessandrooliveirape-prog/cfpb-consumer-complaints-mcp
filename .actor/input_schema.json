@@ -1,0 +1,87 @@
+{
+  "title": "CFPB Consumer Complaints Input",
+  "description": "Query official US CFPB consumer financial complaints by company, product, state, keyword, or date range.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchQuery": {
+      "title": "Keyword Search (Optional)",
+      "type": "string",
+      "description": "Optional full-text keyword filter (e.g., 'fraud', 'unauthorized', 'credit report', 'mortgage').",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "company": {
+      "title": "Financial Company Name (Optional)",
+      "type": "string",
+      "description": "Optional exact CFPB company name (e.g., 'JPMORGAN CHASE & CO.', 'EQUIFAX, INC.', 'BANK OF AMERICA, NATIONAL ASSOCIATION').",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "product": {
+      "title": "Financial Product Category (Optional)",
+      "type": "string",
+      "description": "Optional CFPB product filter.",
+      "editor": "select",
+      "default": "ALL",
+      "enum": [
+        "ALL",
+        "Credit reporting or other personal consumer reports",
+        "Debt collection",
+        "Credit card",
+        "Checking or savings account",
+        "Mortgage",
+        "Money transfer, virtual currency, or money service",
+        "Student loan",
+        "Vehicle loan or lease"
+      ],
+      "enumTitles": [
+        "All Financial Products",
+        "Credit Reporting",
+        "Debt Collection",
+        "Credit Card",
+        "Checking or Savings Account",
+        "Mortgage",
+        "Money Transfer / Crypto / Fintech",
+        "Student Loan",
+        "Vehicle Loan or Lease"
+      ]
+    },
+    "state": {
+      "title": "US State Code (2 Letters, Optional)",
+      "type": "string",
+      "description": "Optional 2-letter US state abbreviation (e.g., CA, NY, TX, FL).",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "onlyWithNarrative": {
+      "title": "Only Complaints With Consumer Narrative",
+      "type": "boolean",
+      "description": "When enabled, returns only complaints where the consumer consented to publish their detailed written narrative.",
+      "default": false
+    },
+    "dateFrom": {
+      "title": "Start Date Received (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional start date filter (YYYY-MM-DD). Defaults to 60 days ago if omitted.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "dateTo": {
+      "title": "End Date Received (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional end date filter (YYYY-MM-DD). Defaults to today if omitted.",
+      "editor": "textfield",
+      "prefill": ""
+    },
+    "maxItems": {
+      "title": "Max Complaints to Extract",
+      "type": "integer",
+      "description": "Maximum number of complaints to return (default 50, max 5000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 5000
+    }
+  },
+  "required": []
+}
