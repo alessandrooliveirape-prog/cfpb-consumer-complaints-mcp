@@ -72,7 +72,7 @@ const searchQuery = cleanText(input.searchQuery);
 const company = cleanText(input.company);
 const product = cleanText(input.product) || 'ALL';
 const stateCode = cleanText(input.state).toUpperCase();
-const onlyWithNarrative = Boolean(input.onlyWithNarrative);
+const companyResponse = cleanText(input.companyResponse) || 'ALL';
 const maxItems = Math.min(Math.max(Number(input.maxItems) || 50, 1), 5000);
 
 const dateTo = isValidIsoDate(input.dateTo) ? cleanText(input.dateTo) : isoDateDaysAgo(0);
@@ -83,7 +83,7 @@ log.info('Starting CFPB consumer complaints extraction.', {
     company: company || null,
     product,
     state: stateCode || null,
-    onlyWithNarrative,
+    companyResponse,
     dateFrom,
     dateTo,
     maxItems,
@@ -111,7 +111,7 @@ while (totalSaved < maxItems && frm < 10000) {
     if (company) params.set('company', company);
     if (product && product !== 'ALL') params.set('product', product);
     if (/^[A-Z]{2}$/.test(stateCode)) params.set('state', stateCode);
-    if (onlyWithNarrative) params.set('has_narrative', 'true');
+    if (companyResponse && companyResponse !== 'ALL') params.set('company_response', companyResponse);
 
     const requestUrl = `${API_URL}?${params.toString()}`;
     requestsMade += 1;
@@ -150,7 +150,6 @@ while (totalSaved < maxItems && frm < 10000) {
             state: cleanText(src.state) || 'N/A',
             zipCode: cleanText(src.zip_code) || null,
             tags: cleanText(src.tags) || null,
-            consumerNarrative: cleanText(src.complaint_what_happened, 1500) || null,
             complaintUrl: complaintId !== 'N/A'
                 ? `https://www.consumerfinance.gov/data-research/consumer-complaints/search/detail/${encodeURIComponent(complaintId)}`
                 : 'https://www.consumerfinance.gov/data-research/consumer-complaints/',
@@ -180,7 +179,7 @@ const metrics = {
         company: company || null,
         product,
         state: stateCode || null,
-        onlyWithNarrative,
+        companyResponse,
     },
 };
 

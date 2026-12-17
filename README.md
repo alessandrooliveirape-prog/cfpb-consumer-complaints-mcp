@@ -7,8 +7,8 @@ Fast, keyless, zero-proxy, and **MCP-ready** for financial compliance teams, fin
 ## Why use this Actor?
 
 - **Official CFPB Federal API**: Queries `consumerfinance.gov` directly with `no_aggs=true` for ultra-fast, lightweight JSON responses.
-- **Granular Risk Filters**: Filter by `company`, `product` category, `state`, `searchQuery`, date window, or `onlyWithNarrative` (full consumer written stories).
-- **Clean, Analysis-Ready Records**: Standardized ISO dates, company response status, timeliness flags, consumer narratives, and direct `consumerfinance.gov/.../detail/<id>` links.
+- **Granular Risk Filters**: Filter by `company`, `product` category, `state`, `searchQuery`, date window, or `companyResponse` (e.g., `Closed with monetary relief`, `Untimely response`).
+- **Clean, Analysis-Ready Records**: Standardized ISO dates, `subProduct`, `subIssue`, `companyResponse`, `companyPublicResponse`, timeliness flags, and direct `consumerfinance.gov/.../detail/<id>` links.
 - **MCP & Automation Ready**: Connect directly to Claude, ChatGPT, n8n, Make, or Zapier for automated bank/fintech reputation monitoring.
 
 ## Input Parameters
@@ -19,7 +19,7 @@ Fast, keyless, zero-proxy, and **MCP-ready** for financial compliance teams, fin
 | `company` | string | `""` | Optional exact CFPB company name |
 | `product` | string | `ALL` | Financial product category (Credit Reporting, Debt Collection, Mortgage, Credit Card, etc.) |
 | `state` | string | `""` | Optional 2-letter US state code (`CA`, `NY`, `TX`, `FL`) |
-| `onlyWithNarrative` | boolean | `false` | Return only complaints with published consumer narratives |
+| `companyResponse` | string | `ALL` | Optional company resolution status filter (`Closed with monetary relief`, `Closed with non-monetary relief`, `Closed with explanation`, `In progress`, `Untimely response`) |
 | `dateFrom` | string | 60 days ago | Start date received (`YYYY-MM-DD`) |
 | `dateTo` | string | today | End date received (`YYYY-MM-DD`) |
 | `maxItems` | integer | `50` | Maximum complaints to extract (`1` to `5000`) |

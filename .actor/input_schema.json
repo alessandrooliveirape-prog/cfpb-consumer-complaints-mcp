@@ -54,11 +54,28 @@
       "editor": "textfield",
       "prefill": ""
     },
-    "onlyWithNarrative": {
-      "title": "Only Complaints With Consumer Narrative",
-      "type": "boolean",
-      "description": "When enabled, returns only complaints where the consumer consented to publish their detailed written narrative.",
-      "default": false
+    "companyResponse": {
+      "title": "Company Response Status (Optional)",
+      "type": "string",
+      "description": "Optional filter by how the financial institution responded to the complaint (e.g., Closed with monetary relief).",
+      "editor": "select",
+      "default": "ALL",
+      "enum": [
+        "ALL",
+        "Closed with monetary relief",
+        "Closed with non-monetary relief",
+        "Closed with explanation",
+        "In progress",
+        "Untimely response"
+      ],
+      "enumTitles": [
+        "All Company Responses",
+        "Closed with Monetary Relief",
+        "Closed with Non-Monetary Relief",
+        "Closed with Explanation",
+        "In Progress",
+        "Untimely Response"
+      ]
     },
     "dateFrom": {
       "title": "Start Date Received (YYYY-MM-DD)",
